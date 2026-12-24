@@ -1,0 +1,5 @@
+node_modules/
+out/
+# footage and voice stay local
+public/*.mp4
+public/*.wav

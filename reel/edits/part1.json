@@ -1,0 +1,17 @@
+{
+  "speed": 1.05,
+  "gainDb": 0.7,
+  "segments": [[0, 4.12], [4.2917, 8.72], [8.8334, 29.2], [29.2, 38.76], [38.875, 40.68]],
+  "holdAfterSegment": {"2": 0.1},
+  "roomTone": [29.28, 29.38],
+  "merge": [
+    {"words": ["90", "million", "dollars"], "text": "$90M"},
+    {"words": ["400", "million", "dollars"], "text": "$400M"},
+    {"words": ["500", "million", "dollars"], "text": "$500M"},
+    {"words": ["200", ",000", "dollars."], "text": "$200K"},
+    {"words": ["run", "layer,"], "text": "Runlayer,"},
+    {"words": ["full", "-time"], "text": "full-time"}
+  ],
+  "replace": {"higher": "HIRING", "wall": "Wall", "street's": "Street's", "enterprise": "enterprise", "Enterprise": "enterprise", "three": "3"},
+  "startFixes": {"But@29.12": 29.42}
+}
