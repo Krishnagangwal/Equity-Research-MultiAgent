@@ -16,5 +16,9 @@ Remotion composition for the 4K (2160x3840, 30fps) reel series. Overlays are tim
     npm install
     npx remotion studio
     npx remotion render Part1 out/part1.mp4 --crf=17
+    npx remotion render Part1 out/mix.wav --codec=wav
+    ffmpeg -i out/part1.mp4 -i out/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k -movflags +faststart out/part1-final.mp4
+
+The last two steps matter: the audio in the direct MP4 render starts 43ms late.
 
 Footage and voice files in `public/` are not committed.
