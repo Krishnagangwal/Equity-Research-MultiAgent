@@ -4,7 +4,7 @@ import {AbsoluteFill, Sequence, staticFile, useCurrentFrame, useVideoConfig} fro
 import {CatchCard, CtaCard, StatCard, TextCard, WordmarkCard} from './components/Cards';
 import {Countdown} from './components/Countdown';
 import {FundingCounter, HookCard} from './components/FundingCounter';
-import {KaraokeCaptions} from './components/KaraokeCaptions';
+import {KaraokeCaptions, PlainCaptions} from './components/KaraokeCaptions';
 import {ProgressBar} from './components/ProgressBar';
 import {RoleCard} from './components/RoleCard';
 import {TeaserBar} from './components/TeaserBar';
@@ -103,7 +103,11 @@ export const Reel: React.FC<{reel: ReelData; transcript: Transcript}> = ({reel, 
           ),
         )}
         {timeline.countdown.length ? <Countdown steps={timeline.countdown} /> : null}
-        <KaraokeCaptions words={transcript.words} keywords={reel.keywords} center={captionCenter} />
+        {full ? (
+          <KaraokeCaptions words={transcript.words} keywords={reel.keywords} center={captionCenter} />
+        ) : (
+          <PlainCaptions words={transcript.words} center={captionCenter} />
+        )}
         {timeline.teaser.length ? <TeaserBar steps={timeline.teaser} /> : null}
         <ProgressBar duration={timeline.duration} />
       </div>

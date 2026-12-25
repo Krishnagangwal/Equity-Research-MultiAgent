@@ -28,10 +28,42 @@ export const groupWords = (words: Word[]): Word[][] => {
   return groups;
 };
 
-export const KaraokeCaptions: React.FC<{words: Word[]; keywords: string[]; center: number}> = ({words, keywords, center}) => {
+const useGroup = (words: Word[]) => {
   const t = (useCurrentFrame() + 0.5) / FPS;
   const groups = useMemo(() => groupWords(words), [words]);
-  const group = groups.findLast((g) => g[0].start <= t) ?? groups[0];
+  return {t, group: groups.findLast((g) => g[0].start <= t) ?? groups[0]};
+};
+
+/** Whole phrases in white. A soft shadow, not an outline, keeps them readable on a white tee. */
+export const PlainCaptions: React.FC<{words: Word[]; center: number}> = ({words, center}) => {
+  const {group} = useGroup(words);
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        top: center - 60,
+        left: 0,
+        right: 0,
+        height: 120,
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
+        whiteSpace: 'nowrap',
+        color: 'white',
+        fontFamily: '"Instrument Sans", sans-serif',
+        fontWeight: 700,
+        fontSize: 86,
+        letterSpacing: '-0.025em',
+        textShadow: '0 1px 4px rgba(0,0,0,0.55), 0 3px 14px rgba(0,0,0,0.6), 0 6px 40px rgba(0,0,0,0.65)',
+      }}
+    >
+      {group.map((w) => plain(w.text)).join(' ')}
+    </div>
+  );
+};
+
+export const KaraokeCaptions: React.FC<{words: Word[]; keywords: string[]; center: number}> = ({words, keywords, center}) => {
+  const {t, group} = useGroup(words);
   const active = group.findLastIndex((w) => w.start <= t);
   return (
     <div

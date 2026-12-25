@@ -5,6 +5,7 @@ import {Easing, interpolate, staticFile} from 'remotion';
 loadFont({family: 'Inter', url: staticFile('fonts/inter-latin-600-normal.woff2'), weight: '600'});
 loadFont({family: 'Inter', url: staticFile('fonts/inter-latin-800-normal.woff2'), weight: '800'});
 loadFont({family: 'Fraunces', url: staticFile('fonts/fraunces-latin-wght-normal.woff2'), weight: '100 900'});
+loadFont({family: 'Instrument Sans', url: staticFile('fonts/instrument-sans-latin-wght-normal.woff2'), weight: '400 700'});
 
 export const CREAM = '#FAF7F2';
 export const INK = '#111111';
