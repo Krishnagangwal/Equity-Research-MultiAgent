@@ -18,9 +18,11 @@ export const SERIF = 'Fraunces, serif';
 export const DESIGN_W = 1080;
 export const DESIGN_H = 1920;
 export const CARD_W = 840;
-/** Lower edges: cards, captions and teaser all sit above the bottom 18%. */
-export const CARD_BOTTOM = 1262;
-export const CAPTION_CENTER = 1356;
+/** Everything sits above the bottom 18%. Without a teaser bar, minimal can sit lower and further from the face. */
+export const LAYOUT = {
+  full: {cardBottom: 1262, captionCenter: 1356},
+  minimal: {cardBottom: 1376, captionCenter: 1484},
+} as const;
 export const TEASER_TOP = 1450;
 
 export const card: CSSProperties = {

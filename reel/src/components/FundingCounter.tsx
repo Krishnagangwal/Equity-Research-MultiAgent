@@ -9,7 +9,7 @@ const number: React.CSSProperties = {
   fontVariantNumeric: 'lining-nums tabular-nums',
 };
 
-export const FundingCounter: React.FC<{label: string; millions: number; meta?: string; land: number}> = ({
+export const FundingCounter: React.FC<{label?: string; millions: number; meta?: string; land: number}> = ({
   label,
   millions,
   meta,
@@ -21,11 +21,13 @@ export const FundingCounter: React.FC<{label: string; millions: number; meta?: s
   );
   return (
     <div style={{...card, padding: '30px 44px 34px', textAlign: 'center', translate: `0px ${ease(frame, 0, 6, 50, 0)}px`}}>
-      <div style={{display: 'flex', justifyContent: 'center', gap: 22, fontWeight: 600, fontSize: 40, color: MUTED}}>
-        <span>{label}</span>
-        {meta && frame >= land ? <span style={{color: SAGE, fontWeight: 800}}>{meta}</span> : null}
-      </div>
-      <div style={{...number, fontSize: 208, marginTop: 8, scale: popScale(frame, land, 0.1)}}>${value}M</div>
+      {label ? (
+        <div style={{display: 'flex', justifyContent: 'center', gap: 22, fontWeight: 600, fontSize: 40, color: MUTED}}>
+          <span>{label}</span>
+          {meta && frame >= land ? <span style={{color: SAGE, fontWeight: 800}}>{meta}</span> : null}
+        </div>
+      ) : null}
+      <div style={{...number, fontSize: 208, marginTop: label ? 8 : 0, scale: popScale(frame, land, 0.1)}}>${value}M</div>
     </div>
   );
 };

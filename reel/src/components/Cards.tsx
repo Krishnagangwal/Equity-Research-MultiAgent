@@ -55,6 +55,15 @@ export const StatCard: React.FC<{label?: string; value: string}> = ({label, valu
   );
 };
 
+export const TextCard: React.FC<{text: string}> = ({text}) => {
+  const frame = useCurrentFrame();
+  return (
+    <div style={{...card, ...enter(frame, 0), opacity: 1, padding: '30px 44px', fontWeight: 800, fontSize: 58, lineHeight: 1.15, whiteSpace: 'nowrap'}}>
+      {text}
+    </div>
+  );
+};
+
 export const CatchCard: React.FC<{title: string; items: TimedLine[]}> = ({title, items}) => {
   const frame = useCurrentFrame();
   return (
@@ -69,7 +78,7 @@ export const CatchCard: React.FC<{title: string; items: TimedLine[]}> = ({title,
   );
 };
 
-export const CtaCard: React.FC<{label: string; keyword: string; promise: TimedLine}> = ({label, keyword, promise}) => {
+export const CtaCard: React.FC<{label: string; keyword: string; promise?: TimedLine}> = ({label, keyword, promise}) => {
   const frame = useCurrentFrame();
   return (
     <div style={{...card, ...enter(frame, 0), opacity: 1, padding: '18px 40px 22px', textAlign: 'center'}}>
@@ -77,9 +86,11 @@ export const CtaCard: React.FC<{label: string; keyword: string; promise: TimedLi
         <span style={{fontWeight: 800, fontSize: 56}}>{label}</span>
         <span style={{...serif, fontSize: 116}}>{keyword}</span>
       </div>
-      <Reveal at={promise.frame} height={60}>
-        <div style={{fontWeight: 600, fontSize: 42, lineHeight: 1.25, color: MUTED}}>{promise.text}</div>
-      </Reveal>
+      {promise ? (
+        <Reveal at={promise.frame} height={60}>
+          <div style={{fontWeight: 600, fontSize: 42, lineHeight: 1.25, color: MUTED}}>{promise.text}</div>
+        </Reveal>
+      ) : null}
     </div>
   );
 };

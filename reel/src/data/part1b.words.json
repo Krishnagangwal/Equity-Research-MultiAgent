@@ -1,0 +1,919 @@
+{
+ "durationInFrames": 1179,
+ "cuts": [
+  4.921,
+  7.524,
+  9.143,
+  13.397,
+  18.35,
+  21.841,
+  23.555,
+  28.657,
+  29.61,
+  32.467,
+  35.8,
+  37.629
+ ],
+ "words": [
+  {
+   "text": "3",
+   "start": 0.0,
+   "end": 0.248,
+   "source": 0.0
+  },
+  {
+   "text": "AI",
+   "start": 0.248,
+   "end": 0.495,
+   "source": 0.26
+  },
+  {
+   "text": "startups",
+   "start": 0.495,
+   "end": 0.857,
+   "source": 0.52
+  },
+  {
+   "text": "raised",
+   "start": 0.857,
+   "end": 1.143,
+   "source": 0.9
+  },
+  {
+   "text": "$990M",
+   "start": 1.143,
+   "end": 2.381,
+   "source": 1.2
+  },
+  {
+   "text": "this",
+   "start": 2.381,
+   "end": 2.8,
+   "source": 2.5
+  },
+  {
+   "text": "month,",
+   "start": 2.8,
+   "end": 3.067,
+   "source": 2.94
+  },
+  {
+   "text": "and",
+   "start": 3.067,
+   "end": 3.257,
+   "source": 3.22
+  },
+  {
+   "text": "all",
+   "start": 3.257,
+   "end": 3.486,
+   "source": 3.42
+  },
+  {
+   "text": "of",
+   "start": 3.486,
+   "end": 3.619,
+   "source": 3.66
+  },
+  {
+   "text": "these",
+   "start": 3.619,
+   "end": 3.79,
+   "source": 3.8
+  },
+  {
+   "text": "3",
+   "start": 3.79,
+   "end": 3.943,
+   "source": 3.98
+  },
+  {
+   "text": "companies",
+   "start": 3.943,
+   "end": 4.248,
+   "source": 4.14
+  },
+  {
+   "text": "are",
+   "start": 4.248,
+   "end": 4.457,
+   "source": 4.46
+  },
+  {
+   "text": "hiring.",
+   "start": 4.457,
+   "end": 4.762,
+   "source": 4.68
+  },
+  {
+   "text": "The",
+   "start": 5.048,
+   "end": 5.105,
+   "source": 5.3
+  },
+  {
+   "text": "first",
+   "start": 5.105,
+   "end": 5.257,
+   "source": 5.36
+  },
+  {
+   "text": "startup",
+   "start": 5.257,
+   "end": 5.505,
+   "source": 5.52
+  },
+  {
+   "text": "is",
+   "start": 5.505,
+   "end": 5.619,
+   "source": 5.78
+  },
+  {
+   "text": "Runlayer,",
+   "start": 5.619,
+   "end": 5.905,
+   "source": 5.9
+  },
+  {
+   "text": "it's",
+   "start": 6.038,
+   "end": 6.133,
+   "source": 6.34
+  },
+  {
+   "text": "the",
+   "start": 6.133,
+   "end": 6.267,
+   "source": 6.44
+  },
+  {
+   "text": "control",
+   "start": 6.267,
+   "end": 6.552,
+   "source": 6.58
+  },
+  {
+   "text": "layer",
+   "start": 6.552,
+   "end": 6.724,
+   "source": 6.88
+  },
+  {
+   "text": "for",
+   "start": 6.724,
+   "end": 6.933,
+   "source": 7.06
+  },
+  {
+   "text": "enterprise",
+   "start": 6.933,
+   "end": 7.257,
+   "source": 7.28
+  },
+  {
+   "text": "AI,",
+   "start": 7.257,
+   "end": 7.505,
+   "source": 7.62
+  },
+  {
+   "text": "governing",
+   "start": 7.581,
+   "end": 7.848,
+   "source": 7.96
+  },
+  {
+   "text": "what",
+   "start": 7.848,
+   "end": 8.057,
+   "source": 8.24
+  },
+  {
+   "text": "AI",
+   "start": 8.057,
+   "end": 8.305,
+   "source": 8.46
+  },
+  {
+   "text": "agents",
+   "start": 8.305,
+   "end": 8.552,
+   "source": 8.72
+  },
+  {
+   "text": "can",
+   "start": 8.552,
+   "end": 8.762,
+   "source": 8.98
+  },
+  {
+   "text": "access.",
+   "start": 8.762,
+   "end": 9.124,
+   "source": 9.2
+  },
+  {
+   "text": "It",
+   "start": 9.314,
+   "end": 9.429,
+   "source": 9.88
+  },
+  {
+   "text": "just",
+   "start": 9.429,
+   "end": 9.581,
+   "source": 10.0
+  },
+  {
+   "text": "raised",
+   "start": 9.581,
+   "end": 9.733,
+   "source": 10.16
+  },
+  {
+   "text": "$90M",
+   "start": 9.733,
+   "end": 10.19,
+   "source": 10.32
+  },
+  {
+   "text": "and",
+   "start": 10.19,
+   "end": 10.629,
+   "source": 10.8
+  },
+  {
+   "text": "it",
+   "start": 10.629,
+   "end": 10.781,
+   "source": 11.26
+  },
+  {
+   "text": "is",
+   "start": 10.781,
+   "end": 10.895,
+   "source": 11.42
+  },
+  {
+   "text": "hiring",
+   "start": 10.895,
+   "end": 11.086,
+   "source": 11.54
+  },
+  {
+   "text": "22",
+   "start": 11.086,
+   "end": 11.39,
+   "source": 11.74
+  },
+  {
+   "text": "new",
+   "start": 11.39,
+   "end": 11.638,
+   "source": 12.06
+  },
+  {
+   "text": "people,",
+   "start": 11.638,
+   "end": 11.905,
+   "source": 12.32
+  },
+  {
+   "text": "including",
+   "start": 11.905,
+   "end": 12.229,
+   "source": 12.6
+  },
+  {
+   "text": "forward",
+   "start": 12.229,
+   "end": 12.571,
+   "source": 12.94
+  },
+  {
+   "text": "deployed",
+   "start": 12.571,
+   "end": 12.857,
+   "source": 13.3
+  },
+  {
+   "text": "engineers.",
+   "start": 12.857,
+   "end": 13.257,
+   "source": 13.6
+  },
+  {
+   "text": "But",
+   "start": 13.524,
+   "end": 13.619,
+   "source": 14.3
+  },
+  {
+   "text": "the",
+   "start": 13.619,
+   "end": 13.771,
+   "source": 14.4
+  },
+  {
+   "text": "second",
+   "start": 13.771,
+   "end": 14.019,
+   "source": 14.56
+  },
+  {
+   "text": "company",
+   "start": 14.019,
+   "end": 14.343,
+   "source": 14.82
+  },
+  {
+   "text": "raised",
+   "start": 14.343,
+   "end": 14.59,
+   "source": 15.16
+  },
+  {
+   "text": "$400M",
+   "start": 14.59,
+   "end": 15.276,
+   "source": 15.42
+  },
+  {
+   "text": "and",
+   "start": 15.276,
+   "end": 15.848,
+   "source": 16.14
+  },
+  {
+   "text": "it",
+   "start": 15.848,
+   "end": 15.981,
+   "source": 16.74
+  },
+  {
+   "text": "is",
+   "start": 15.981,
+   "end": 16.114,
+   "source": 16.88
+  },
+  {
+   "text": "apparently",
+   "start": 16.114,
+   "end": 16.571,
+   "source": 17.02
+  },
+  {
+   "text": "hiring",
+   "start": 16.571,
+   "end": 16.914,
+   "source": 17.5
+  },
+  {
+   "text": "a",
+   "start": 16.914,
+   "end": 17.162,
+   "source": 17.86
+  },
+  {
+   "text": "forward",
+   "start": 17.162,
+   "end": 17.429,
+   "source": 18.12
+  },
+  {
+   "text": "deployed",
+   "start": 17.429,
+   "end": 17.81,
+   "source": 18.4
+  },
+  {
+   "text": "banker.",
+   "start": 17.81,
+   "end": 18.267,
+   "source": 18.8
+  },
+  {
+   "text": "AI",
+   "start": 18.419,
+   "end": 18.571,
+   "source": 19.44
+  },
+  {
+   "text": "that",
+   "start": 18.571,
+   "end": 18.781,
+   "source": 19.6
+  },
+  {
+   "text": "does",
+   "start": 18.781,
+   "end": 18.933,
+   "source": 19.82
+  },
+  {
+   "text": "Wall",
+   "start": 18.933,
+   "end": 19.124,
+   "source": 19.98
+  },
+  {
+   "text": "Street's",
+   "start": 19.124,
+   "end": 19.581,
+   "source": 20.18
+  },
+  {
+   "text": "grunt",
+   "start": 19.581,
+   "end": 19.676,
+   "source": 20.66
+  },
+  {
+   "text": "work",
+   "start": 19.676,
+   "end": 19.981,
+   "source": 20.76
+  },
+  {
+   "text": "like",
+   "start": 19.981,
+   "end": 20.152,
+   "source": 21.08
+  },
+  {
+   "text": "research,",
+   "start": 20.152,
+   "end": 20.495,
+   "source": 21.26
+  },
+  {
+   "text": "models",
+   "start": 20.724,
+   "end": 20.952,
+   "source": 21.86
+  },
+  {
+   "text": "and",
+   "start": 20.952,
+   "end": 21.162,
+   "source": 22.1
+  },
+  {
+   "text": "memos",
+   "start": 21.162,
+   "end": 21.371,
+   "source": 22.32
+  },
+  {
+   "text": "for",
+   "start": 21.371,
+   "end": 21.543,
+   "source": 22.54
+  },
+  {
+   "text": "banks.",
+   "start": 21.543,
+   "end": 21.79,
+   "source": 22.72
+  },
+  {
+   "text": "96",
+   "start": 21.924,
+   "end": 22.248,
+   "source": 23.12
+  },
+  {
+   "text": "open",
+   "start": 22.248,
+   "end": 22.571,
+   "source": 23.46
+  },
+  {
+   "text": "roles",
+   "start": 22.571,
+   "end": 22.724,
+   "source": 23.8
+  },
+  {
+   "text": "and",
+   "start": 22.724,
+   "end": 22.933,
+   "source": 23.96
+  },
+  {
+   "text": "mostly",
+   "start": 22.933,
+   "end": 23.2,
+   "source": 24.18
+  },
+  {
+   "text": "New",
+   "start": 23.2,
+   "end": 23.39,
+   "source": 24.46
+  },
+  {
+   "text": "York.",
+   "start": 23.39,
+   "end": 23.543,
+   "source": 24.66
+  },
+  {
+   "text": "Finally,",
+   "start": 23.543,
+   "end": 23.962,
+   "source": 24.82
+  },
+  {
+   "text": "the",
+   "start": 24.076,
+   "end": 24.21,
+   "source": 25.38
+  },
+  {
+   "text": "third",
+   "start": 24.21,
+   "end": 24.4,
+   "source": 25.52
+  },
+  {
+   "text": "company",
+   "start": 24.4,
+   "end": 24.743,
+   "source": 25.72
+  },
+  {
+   "text": "raised",
+   "start": 24.743,
+   "end": 25.01,
+   "source": 26.08
+  },
+  {
+   "text": "$500M",
+   "start": 25.01,
+   "end": 25.848,
+   "source": 26.36
+  },
+  {
+   "text": "and",
+   "start": 25.848,
+   "end": 26.267,
+   "source": 27.24
+  },
+  {
+   "text": "an",
+   "start": 26.267,
+   "end": 26.438,
+   "source": 27.68
+  },
+  {
+   "text": "internship",
+   "start": 26.438,
+   "end": 26.781,
+   "source": 27.86
+  },
+  {
+   "text": "pays",
+   "start": 26.781,
+   "end": 27.067,
+   "source": 28.22
+  },
+  {
+   "text": "up",
+   "start": 27.067,
+   "end": 27.219,
+   "source": 28.52
+  },
+  {
+   "text": "to",
+   "start": 27.219,
+   "end": 27.41,
+   "source": 28.68
+  },
+  {
+   "text": "$200K,",
+   "start": 27.41,
+   "end": 28.267,
+   "source": 28.88
+  },
+  {
+   "text": "but",
+   "start": 28.771,
+   "end": 28.905,
+   "source": 30.22
+  },
+  {
+   "text": "there's",
+   "start": 28.905,
+   "end": 29.114,
+   "source": 30.36
+  },
+  {
+   "text": "one",
+   "start": 29.114,
+   "end": 29.248,
+   "source": 30.58
+  },
+  {
+   "text": "catch.",
+   "start": 29.248,
+   "end": 29.533,
+   "source": 30.72
+  },
+  {
+   "text": "It's",
+   "start": 29.705,
+   "end": 29.857,
+   "source": 31.2
+  },
+  {
+   "text": "called",
+   "start": 29.857,
+   "end": 29.952,
+   "source": 31.36
+  },
+  {
+   "text": "Exa,",
+   "start": 29.952,
+   "end": 30.295,
+   "source": 31.46
+  },
+  {
+   "text": "a",
+   "start": 30.352,
+   "end": 30.467,
+   "source": 31.88
+  },
+  {
+   "text": "search",
+   "start": 30.467,
+   "end": 30.657,
+   "source": 32.0
+  },
+  {
+   "text": "engine",
+   "start": 30.657,
+   "end": 30.886,
+   "source": 32.2
+  },
+  {
+   "text": "built",
+   "start": 30.886,
+   "end": 31.057,
+   "source": 32.44
+  },
+  {
+   "text": "for",
+   "start": 31.057,
+   "end": 31.267,
+   "source": 32.62
+  },
+  {
+   "text": "AI",
+   "start": 31.267,
+   "end": 31.476,
+   "source": 32.84
+  },
+  {
+   "text": "agents,",
+   "start": 31.476,
+   "end": 31.781,
+   "source": 33.06
+  },
+  {
+   "text": "not",
+   "start": 31.933,
+   "end": 31.99,
+   "source": 33.54
+  },
+  {
+   "text": "humans.",
+   "start": 31.99,
+   "end": 32.39,
+   "source": 33.6
+  },
+  {
+   "text": "The",
+   "start": 32.562,
+   "end": 32.619,
+   "source": 34.2
+  },
+  {
+   "text": "catch",
+   "start": 32.619,
+   "end": 32.848,
+   "source": 34.26
+  },
+  {
+   "text": "is",
+   "start": 32.848,
+   "end": 33.0,
+   "source": 34.5
+  },
+  {
+   "text": "that",
+   "start": 33.0,
+   "end": 33.114,
+   "source": 34.66
+  },
+  {
+   "text": "the",
+   "start": 33.114,
+   "end": 33.229,
+   "source": 34.78
+  },
+  {
+   "text": "internship",
+   "start": 33.229,
+   "end": 33.533,
+   "source": 34.9
+  },
+  {
+   "text": "is",
+   "start": 33.533,
+   "end": 33.724,
+   "source": 35.22
+  },
+  {
+   "text": "full-time",
+   "start": 33.724,
+   "end": 34.067,
+   "source": 35.42
+  },
+  {
+   "text": "and",
+   "start": 34.067,
+   "end": 34.2,
+   "source": 35.78
+  },
+  {
+   "text": "you",
+   "start": 34.2,
+   "end": 34.295,
+   "source": 35.92
+  },
+  {
+   "text": "have",
+   "start": 34.295,
+   "end": 34.39,
+   "source": 36.02
+  },
+  {
+   "text": "to",
+   "start": 34.39,
+   "end": 34.486,
+   "source": 36.12
+  },
+  {
+   "text": "take",
+   "start": 34.486,
+   "end": 34.619,
+   "source": 36.22
+  },
+  {
+   "text": "one",
+   "start": 34.619,
+   "end": 34.81,
+   "source": 36.36
+  },
+  {
+   "text": "semester",
+   "start": 34.81,
+   "end": 35.095,
+   "source": 36.56
+  },
+  {
+   "text": "off",
+   "start": 35.095,
+   "end": 35.305,
+   "source": 36.86
+  },
+  {
+   "text": "your",
+   "start": 35.305,
+   "end": 35.438,
+   "source": 37.08
+  },
+  {
+   "text": "college.",
+   "start": 35.438,
+   "end": 35.762,
+   "source": 37.22
+  },
+  {
+   "text": "Comment",
+   "start": 35.952,
+   "end": 36.124,
+   "source": 37.76
+  },
+  {
+   "text": "HIRING",
+   "start": 36.124,
+   "end": 36.371,
+   "source": 37.94
+  },
+  {
+   "text": "and",
+   "start": 36.371,
+   "end": 36.562,
+   "source": 38.2
+  },
+  {
+   "text": "I'll",
+   "start": 36.562,
+   "end": 36.714,
+   "source": 38.4
+  },
+  {
+   "text": "DM",
+   "start": 36.714,
+   "end": 36.829,
+   "source": 38.56
+  },
+  {
+   "text": "you",
+   "start": 36.829,
+   "end": 37.0,
+   "source": 38.68
+  },
+  {
+   "text": "all",
+   "start": 37.0,
+   "end": 37.152,
+   "source": 38.86
+  },
+  {
+   "text": "3",
+   "start": 37.152,
+   "end": 37.324,
+   "source": 39.02
+  },
+  {
+   "text": "links.",
+   "start": 37.324,
+   "end": 37.629,
+   "source": 39.2
+  },
+  {
+   "text": "Part",
+   "start": 37.749,
+   "end": 37.863,
+   "source": 39.76
+  },
+  {
+   "text": "2",
+   "start": 37.863,
+   "end": 38.015,
+   "source": 39.88
+  },
+  {
+   "text": "is",
+   "start": 38.015,
+   "end": 38.11,
+   "source": 40.04
+  },
+  {
+   "text": "tomorrow,",
+   "start": 38.11,
+   "end": 38.396,
+   "source": 40.14
+  },
+  {
+   "text": "follow",
+   "start": 38.53,
+   "end": 38.663,
+   "source": 40.58
+  },
+  {
+   "text": "so",
+   "start": 38.663,
+   "end": 38.834,
+   "source": 40.72
+  },
+  {
+   "text": "you",
+   "start": 38.834,
+   "end": 38.891,
+   "source": 40.9
+  },
+  {
+   "text": "don't",
+   "start": 38.891,
+   "end": 39.063,
+   "source": 40.96
+  },
+  {
+   "text": "miss",
+   "start": 39.063,
+   "end": 39.158,
+   "source": 41.14
+  },
+  {
+   "text": "it.",
+   "start": 39.158,
+   "end": 39.33,
+   "source": 41.24
+  }
+ ]
+}

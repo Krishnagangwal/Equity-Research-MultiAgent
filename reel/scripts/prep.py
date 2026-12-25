@@ -1,6 +1,6 @@
 """Tighten the raw cut and retime its transcript.
 
-usage: prep.py RAW.mp4 edits/partN.json edits/partN.transcript.json partN
+usage: prep.py RAW.mp4 edits/partN.json edits/partN.transcript.json partN [--words-only]
 writes public/partN.mp4 (4K, 30fps, silent), public/partN.wav, src/data/partN.words.json
 """
 import json, subprocess as sp, sys, wave
@@ -33,8 +33,11 @@ while i < len(W):
     else:
         out.append((E["replace"].get(W[i]["t"], W[i]["t"]), W[i]["s"], W[i]["e"])); i += 1
 words = [dict(text=t, start=round(remap(s), 3), end=round(remap(e), 3), source=s) for t, s, e in out]
-json.dump(dict(durationInFrames=frames, words=words), open(f"src/data/{name}.words.json", "w"), indent=1)
+cuts = [round(remap(t), 3) for t in E.get("cameraCuts", [])]
+json.dump(dict(durationInFrames=frames, cuts=cuts, words=words), open(f"src/data/{name}.words.json", "w"), indent=1)
 print("frames", frames, "sec", frames / FPS)
+
+if "--words-only" in sys.argv: sys.exit()
 
 # --- audio: joins get 5 ms fades, the hold is filled with real room tone
 pcm = np.frombuffer(sp.run(["ffmpeg", "-v", "error", "-i", raw, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"],

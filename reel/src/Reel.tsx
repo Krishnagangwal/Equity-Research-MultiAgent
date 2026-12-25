@@ -1,14 +1,14 @@
 import {Audio, Video} from '@remotion/media';
 import {useMemo} from 'react';
 import {AbsoluteFill, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
-import {CatchCard, CtaCard, StatCard, WordmarkCard} from './components/Cards';
+import {CatchCard, CtaCard, StatCard, TextCard, WordmarkCard} from './components/Cards';
 import {Countdown} from './components/Countdown';
 import {FundingCounter, HookCard} from './components/FundingCounter';
 import {KaraokeCaptions} from './components/KaraokeCaptions';
 import {ProgressBar} from './components/ProgressBar';
 import {RoleCard} from './components/RoleCard';
 import {TeaserBar} from './components/TeaserBar';
-import {CARD_BOTTOM, CARD_W, DESIGN_H, DESIGN_W, ease} from './theme';
+import {CARD_W, DESIGN_H, DESIGN_W, ease, LAYOUT} from './theme';
 import type {Panel, Sfx} from './timeline';
 import {buildTimeline} from './timeline';
 import type {Reel as ReelData, Transcript} from './types';
@@ -38,7 +38,9 @@ const PanelView: React.FC<{panel: Panel}> = ({panel}) => {
     case 'catch':
       return <CatchCard title={panel.title} items={rel(panel.items)} />;
     case 'cta':
-      return <CtaCard {...panel} promise={rel([panel.promise])[0]} />;
+      return <CtaCard {...panel} promise={panel.promise ? rel([panel.promise])[0] : undefined} />;
+    case 'text':
+      return <TextCard text={panel.text} />;
     case 'next':
       return <StatCard value={panel.text} />;
     case 'clear':
@@ -54,8 +56,10 @@ export const Reel: React.FC<{reel: ReelData; transcript: Transcript}> = ({reel, 
     (s, z) => s + ease(frame, z.from, 5, 0, 0.08) - ease(frame, z.to, 5, 0, 0.08),
     1,
   );
-  // The speaker leans in at the end. Punching in from the bottom edge lifts the chin clear of the closing hook card.
-  const closing = timeline.panels.at(-1)!.from;
+  // The speaker leans in at the end. In the full layout, punching in from the bottom edge lifts the chin clear of the closing hook card.
+  const full = reel.layout === 'full';
+  const {cardBottom, captionCenter} = LAYOUT[reel.layout];
+  const closing = full ? timeline.panels.at(-1)!.from : Infinity;
   return (
     <AbsoluteFill style={{background: 'black'}}>
       <Video
@@ -88,7 +92,9 @@ export const Reel: React.FC<{reel: ReelData; transcript: Transcript}> = ({reel, 
                   position: 'absolute',
                   left: (DESIGN_W - CARD_W) / 2,
                   width: CARD_W,
-                  bottom: DESIGN_H - CARD_BOTTOM,
+                  bottom: DESIGN_H - cardBottom,
+                  // One small box in minimal, so it hugs its text.
+                  ...(full ? {} : {display: 'flex', justifyContent: 'center'}),
                 }}
               >
                 <PanelView panel={panel} />
@@ -96,9 +102,9 @@ export const Reel: React.FC<{reel: ReelData; transcript: Transcript}> = ({reel, 
             </Sequence>
           ),
         )}
-        <Countdown steps={timeline.countdown} />
-        <KaraokeCaptions words={transcript.words} keywords={reel.keywords} />
-        <TeaserBar steps={timeline.teaser} />
+        {timeline.countdown.length ? <Countdown steps={timeline.countdown} /> : null}
+        <KaraokeCaptions words={transcript.words} keywords={reel.keywords} center={captionCenter} />
+        {timeline.teaser.length ? <TeaserBar steps={timeline.teaser} /> : null}
         <ProgressBar duration={timeline.duration} />
       </div>
     </AbsoluteFill>

@@ -10,12 +10,13 @@ export type TimedLine = {text: string; frame: number};
 export type TimedRole = Omit<Role, 'cue' | 'salaryCue'> & {frame: number; salaryFrame: number};
 export type Panel = {from: number; to: number} & (
   | {type: 'hook'; millions: number; sub: string; pop: number | null}
-  | {type: 'stat'; label: string; value: string}
+  | {type: 'stat'; label?: string; value: string}
   | {type: 'name'; name: string; lines: TimedLine[]; chips: TimedLine[]}
-  | {type: 'funding'; label: string; millions: number; meta?: string; land: number}
+  | {type: 'funding'; label?: string; millions: number; meta?: string; land: number}
   | {type: 'roles'; roles: TimedRole[]}
   | {type: 'catch'; title: string; items: TimedLine[]}
-  | {type: 'cta'; label: string; keyword: string; promise: TimedLine}
+  | {type: 'cta'; label: string; keyword: string; promise?: TimedLine}
+  | {type: 'text'; text: string}
   | {type: 'next'; text: string}
   | {type: 'clear'}
 );
@@ -35,6 +36,7 @@ const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9$]/g, '');
 
 export const buildTimeline = (reel: Reel, transcript: Transcript): Timeline => {
   const {words, durationInFrames: duration} = transcript;
+  const full = reel.layout === 'full';
   const spoken = words.map((w) => norm(w.text));
 
   /** Frame of a phrase at or after `after`. Throws, so a bad cue can't ship. */
@@ -76,16 +78,16 @@ export const buildTimeline = (reel: Reel, transcript: Transcript): Timeline => {
   log(pop, `$${hook.millions}M scale pop`, 'ding');
   zoom(at(hook.zoom.cue, 0), at(hook.zoom.until, 0));
   panels.push({type: 'stat', from: second, to: 0, label: hook.second.label, value: hook.second.value});
-  log(second, `Card: "${hook.second.label} ${hook.second.value}"`, 'whoosh');
-  teaser.push({frame: 0, value: hook.teaser});
+  log(second, `Card: "${[hook.second.label, hook.second.value].filter(Boolean).join(' ')}"`, 'whoosh');
+  if (full && hook.teaser) teaser.push({frame: 0, value: hook.teaser});
 
   let cursor = 0;
   for (const c of reel.companies) {
     const start = at(c.start, cursor);
     cursor = start;
-    countdown.push({frame: countdown.length ? start : 0, value: c.countdown});
+    if (full) countdown.push({frame: countdown.length ? start : 0, value: c.countdown});
     if (countdown.length > 1) log(start, `Countdown ticks to ${c.countdown}`, 'tick');
-    if (teaser.at(-1)!.value !== c.teaser) {
+    if (full && c.teaser && teaser.at(-1)?.value !== c.teaser) {
       teaser.push({frame: start, value: c.teaser});
       log(start, `Teaser: "${c.teaser}"`);
     }
@@ -103,7 +105,7 @@ export const buildTimeline = (reel: Reel, transcript: Transcript): Timeline => {
         panels.push({type: 'name', from, to: 0, name: c.name, lines: l, chips: lines(b.chips ?? [], from)});
       } else if (b.type === 'funding') {
         const land = from + COUNT_UP * FPS;
-        log(from, `Counter $0 to $${b.millions}M ("${b.label}")`);
+        log(from, `Counter $0 to $${b.millions}M${b.label ? ` ("${b.label}")` : ''}`);
         log(land, `$${b.millions}M lands with a pop${b.meta ? `, "${b.meta}" appears` : ''}`, 'ding');
         panels.push({type: 'funding', from, to: 0, label: b.label, millions: b.millions, meta: b.meta, land});
       } else if (b.type === 'roles') {
@@ -125,6 +127,12 @@ export const buildTimeline = (reel: Reel, transcript: Transcript): Timeline => {
       } else if (b.type === 'catch') {
         log(from, `"${b.title}" card`, 'whoosh');
         panels.push({type: 'catch', from, to: 0, title: b.title, items: lines(b.items, from)});
+      } else if (b.type === 'text') {
+        log(from, `Box: "${b.text}"`, 'whoosh');
+        panels.push({type: 'text', from, to: 0, text: b.text});
+      } else if (b.type === 'stat') {
+        log(from, `Box: "${[b.label, b.value].filter(Boolean).join(' ')}"`, 'ding');
+        panels.push({type: 'stat', from, to: 0, label: b.label, value: b.value});
       } else {
         log(from, 'Cards clear, face only');
         panels.push({type: 'clear', from, to: 0});
@@ -134,17 +142,19 @@ export const buildTimeline = (reel: Reel, transcript: Transcript): Timeline => {
 
   const ctaAt = at(cta.cue, cursor);
   log(ctaAt, `CTA card: ${cta.label} ${cta.keyword}`, 'whoosh');
-  const [promise] = lines([cta.promise], ctaAt);
+  const [promise] = lines(cta.promise ? [cta.promise] : [], ctaAt);
   panels.push({type: 'cta', from: ctaAt, to: 0, label: cta.label, keyword: cta.keyword, promise});
-  countdown.push({frame: ctaAt, value: null});
-  if (teaser.at(-1)!.value !== cta.teaser) teaser.push({frame: ctaAt, value: cta.teaser});
+  if (full) countdown.push({frame: ctaAt, value: null});
+  if (full && cta.teaser && teaser.at(-1)?.value !== cta.teaser) teaser.push({frame: ctaAt, value: cta.teaser});
   const nextAt = at(cta.next.cue, ctaAt);
   log(nextAt, `Card: "${cta.next.text}"`, 'whoosh');
   panels.push({type: 'next', from: nextAt, to: 0, text: cta.next.text});
   const loop = at(cta.loop, nextAt);
-  log(loop, 'Hook composition returns with a 108% punch-in, then a hard cut to frame 1');
+  log(loop, `Hook composition returns${full ? ' with a 108% punch-in' : ''}, then a hard cut to frame 1`);
   panels.push({type: 'hook', from: loop, to: 0, millions: hook.millions, sub: hook.sub, pop: null});
-  countdown.push({frame: loop, value: reel.companies[0].countdown});
+  if (full) countdown.push({frame: loop, value: reel.companies[0].countdown});
+
+  for (const c of transcript.cuts ?? []) log(Math.round(c * FPS), 'Camera cut in the footage');
 
   // Each panel stays up until the next one replaces it.
   panels.forEach((p, i) => (p.to = panels[i + 1]?.from ?? duration));

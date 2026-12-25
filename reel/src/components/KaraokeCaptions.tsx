@@ -2,7 +2,7 @@ import {useMemo} from 'react';
 import {useCurrentFrame} from 'remotion';
 import type {Word} from '../types';
 import {FPS} from '../timeline';
-import {CAPTION_CENTER, ease, SANS, YELLOW} from '../theme';
+import {ease, SANS, YELLOW} from '../theme';
 
 const MAX_WORDS = 3;
 const MAX_CHARS = 18;
@@ -28,7 +28,7 @@ export const groupWords = (words: Word[]): Word[][] => {
   return groups;
 };
 
-export const KaraokeCaptions: React.FC<{words: Word[]; keywords: string[]}> = ({words, keywords}) => {
+export const KaraokeCaptions: React.FC<{words: Word[]; keywords: string[]; center: number}> = ({words, keywords, center}) => {
   const t = (useCurrentFrame() + 0.5) / FPS;
   const groups = useMemo(() => groupWords(words), [words]);
   const group = groups.findLast((g) => g[0].start <= t) ?? groups[0];
@@ -37,7 +37,7 @@ export const KaraokeCaptions: React.FC<{words: Word[]; keywords: string[]}> = ({
     <div
       style={{
         position: 'absolute',
-        top: CAPTION_CENTER - 60,
+        top: center - 60,
         left: 0,
         right: 0,
         height: 120,

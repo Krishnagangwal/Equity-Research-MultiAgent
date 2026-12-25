@@ -2,6 +2,7 @@ import type {Reel} from '../types.ts';
 
 export const part1: Reel = {
   id: 'part1',
+  layout: 'full',
   keywords: ['billion', '200', '$90M', '$400M', '$500M', '$200K', 'banker', 'catch', 'HIRING'],
   hook: {
     millions: 990,
